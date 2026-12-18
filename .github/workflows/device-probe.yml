@@ -1,0 +1,39 @@
+name: Signing Lab — unsigned device probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "SigningLab/**"
+      - "SigningLab.xcodeproj/**"
+      - ".github/workflows/device-probe.yml"
+concurrency:
+  group: signing-lab-device
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cross-build unsigned iPad probe
+        run: |
+          set -euo pipefail
+          xcodebuild -project SigningLab.xcodeproj -scheme SigningLab -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p output/staging/Payload
+          cp -R build/Build/Products/Release-iphoneos/SigningLab.app output/staging/Payload/
+          xcrun vtool -show-build output/staging/Payload/SigningLab.app/SigningLab > output/platform.txt
+          grep -Eq 'platform[[:space:]]+IOS([[:space:]]|$)' output/platform.txt
+          test "$(lipo -archs output/staging/Payload/SigningLab.app/SigningLab)" = arm64
+          (cd output/staging && ditto -c -k --keepParent Payload ../SigningLab-v0.0.2-UNSIGNED.ipa)
+          unzip -t output/SigningLab-v0.0.2-UNSIGNED.ipa
+          unzip -Z1 output/SigningLab-v0.0.2-UNSIGNED.ipa | grep -Fx Payload/SigningLab.app/SigningLab
+          (cd output && shasum -a 256 SigningLab-v0.0.2-UNSIGNED.ipa > SHA256SUMS)
+          rm -rf output/staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signing-lab-unsigned-probe
+          path: output/
+          retention-days: 7

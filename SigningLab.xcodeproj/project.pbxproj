@@ -1,0 +1,33 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  001000000000000000000001 = {isa = PBXBuildFile; fileRef = 001000000000000000000011; };
+  001000000000000000000002 = {isa = PBXBuildFile; fileRef = 001000000000000000000012; };
+  001000000000000000000003 = {isa = PBXBuildFile; fileRef = 001000000000000000000014; };
+  001000000000000000000004 = {isa = PBXBuildFile; productRef = 001000000000000000000072; };
+  001000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPAInspector.swift; sourceTree = "<group>"; };
+  001000000000000000000071 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/weichsel/ZIPFoundation.git"; requirement = {kind = exactVersion; version = 0.9.20; }; };
+  001000000000000000000072 = {isa = XCSwiftPackageProductDependency; package = 001000000000000000000071; productName = ZIPFoundation; };
+  001000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SigningLabApp.swift; sourceTree = "<group>"; };
+  001000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SigningProbe.swift; sourceTree = "<group>"; };
+  001000000000000000000013 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SigningLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  001000000000000000000021 = {isa = PBXGroup; children = (001000000000000000000022, 001000000000000000000023); sourceTree = "<group>"; };
+  001000000000000000000022 = {isa = PBXGroup; children = (001000000000000000000011, 001000000000000000000012, 001000000000000000000014); path = SigningLab; sourceTree = "<group>"; };
+  001000000000000000000023 = {isa = PBXGroup; children = (001000000000000000000013); name = Products; sourceTree = "<group>"; };
+  001000000000000000000031 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (001000000000000000000001, 001000000000000000000002, 001000000000000000000003); runOnlyForDeploymentPostprocessing = 0; };
+  001000000000000000000032 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (001000000000000000000004); runOnlyForDeploymentPostprocessing = 0; };
+  001000000000000000000033 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  001000000000000000000041 = {isa = PBXNativeTarget; buildConfigurationList = 001000000000000000000052; buildPhases = (001000000000000000000031, 001000000000000000000032, 001000000000000000000033); buildRules = (); dependencies = (); packageProductDependencies = (001000000000000000000072); name = SigningLab; productName = SigningLab; productReference = 001000000000000000000013; productType = "com.apple.product-type.application"; };
+  001000000000000000000042 = {isa = PBXProject; attributes = {LastSwiftUpdateCheck = 2600; LastUpgradeCheck = 2600; }; buildConfigurationList = 001000000000000000000051; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 001000000000000000000021; productRefGroup = 001000000000000000000023; projectDirPath = ""; projectRoot = ""; packageReferences = (001000000000000000000071); targets = (001000000000000000000041); };
+  001000000000000000000051 = {isa = XCConfigurationList; buildConfigurations = (001000000000000000000061, 001000000000000000000062); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+  001000000000000000000052 = {isa = XCConfigurationList; buildConfigurations = (001000000000000000000063, 001000000000000000000064); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+  001000000000000000000061 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; }; name = Debug; };
+  001000000000000000000062 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; }; name = Release; };
+  001000000000000000000063 = {isa = XCBuildConfiguration; buildSettings = {ARCHS = arm64; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 2; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Signing Lab"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.0.2; PRODUCT_BUNDLE_IDENTIFIER = dev.signinglab.probe; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = iphoneos; TARGETED_DEVICE_FAMILY = 2; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_DEBUG_DYLIB = NO; }; name = Debug; };
+  001000000000000000000064 = {isa = XCBuildConfiguration; buildSettings = {ARCHS = arm64; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 2; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Signing Lab"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.0.2; PRODUCT_BUNDLE_IDENTIFIER = dev.signinglab.probe; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = iphoneos; TARGETED_DEVICE_FAMILY = 2; ENABLE_DEBUG_DYLIB = NO; }; name = Release; };
+ };
+ rootObject = 001000000000000000000042;
+}
