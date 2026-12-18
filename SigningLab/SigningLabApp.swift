@@ -62,8 +62,9 @@ struct ContentView: View {
                             }
                             Text(expiry <= Date() ? "宣告日期已到期" : "宣告日期尚未到期")
                         }
+                        LabeledContent("描述檔 App ID 比對", value: report.profileBundleMatch.rawValue)
                         Text(report.profileNote).font(.footnote)
-                        Text("僅供檔案資訊參考，未驗證程式碼簽章、憑證信任、裝置授權或可安裝性。").font(.footnote)
+                        Text("僅比對描述檔宣告的資訊，未驗證程式碼簽章、憑證信任、裝置授權或可安裝性。").font(.footnote)
                     }
                     if let inspectionError { Text(inspectionError).foregroundStyle(.red) }
                 }

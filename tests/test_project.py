@@ -9,7 +9,7 @@ class StructureTests(unittest.TestCase):
         p = (ROOT/'SigningLab.xcodeproj/project.pbxproj').read_text()
         for f in (ROOT/'SigningLab').glob('*.swift'):
             self.assertIn('path = '+f.name, p)
-        self.assertEqual(p.count('MARKETING_VERSION = 0.0.2;'), 2)
+        self.assertEqual(p.count('MARKETING_VERSION = 0.0.3;'), 2)
         self.assertIn('kind = exactVersion; version = 0.9.20;',p)
         self.assertIn('packageProductDependencies',p)
         self.assertIn('packageReferences',p)
@@ -20,8 +20,8 @@ class StructureTests(unittest.TestCase):
         s = (ROOT/'.github/workflows/device-probe.yml').read_text()
         self.assertIn('workflow_dispatch:', s)
         self.assertIn('push:', s)
-        self.assertIn('branches: [main]',s)
-        self.assertIn('SigningLab-v0.0.2-UNSIGNED.ipa',s)
+        self.assertIn('swift test',s)
+        self.assertIn('SigningLab-v0.0.3-UNSIGNED.ipa',s)
     def test_synthetic_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'fixture.ipa'

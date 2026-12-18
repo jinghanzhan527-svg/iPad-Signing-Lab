@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-struct ProbeResult {
+struct ProbeResult: Sendable {
     let signatureBytes: Int
     let originalAccepted: Bool
     let tamperedRejected: Bool
